@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MedScale Design System Tokens (Tailwind v4)
+   Clinical Navy-Teal Trust Palette + High-Contrast Action Accent
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Primary — Deep Medical Teal (authority, calm, clinical trust) */
+  --color-primary-950: #041F27;
+  --color-primary-900: #062D38;
+  --color-primary-800: #0A4656;
+  --color-primary-700: #0D5E70;
+  --color-primary-600: #0F7682;
+  --color-primary-500: #16919E;
+  --color-primary-400: #2CB1BC;
+  --color-primary-300: #6CD2DA;
+  --color-primary-200: #A5E4EA;
+  --color-primary-100: #D7F3F6;
+  --color-primary-50:  #EFF9FA;
+
+  /* Action Accent — Warm Coral-Orange (high-visibility conversion CTAs) */
+  --color-accent-700: #C2410C;
+  --color-accent-600: #EA580C;
+  --color-accent-500: #F97316;
+  --color-accent-100: #FFEDD5;
+  --color-accent-50:  #FFF7ED;
+
+  /* Neutral — Clean Cool Slate (high legibility, WCAG AA+ contrast) */
+  --color-gray-950: #0B1920;
+  --color-gray-900: #0F242E;
+  --color-gray-800: #1E3540;
+  --color-gray-700: #334B57;
+  --color-gray-600: #47606D;
+  --color-gray-500: #5B7380;
+  --color-gray-400: #859AA5;
+  --color-gray-300: #C7D4DB;
+  --color-gray-200: #E2E8EE;
+  --color-gray-100: #F1F5F8;
+  --color-gray-50:  #F8FAFC;
+
+  /* Semantic */
+  --color-success-bg:   #ECFDF5;
+  --color-success-text: #047857;
+  --color-warning-bg:   #FFFBEB;
+  --color-warning-text: #B45309;
+  --color-danger-bg:    #FEF2F2;
+  --color-danger-text:  #B91C1C;
+
+  /* Surface */
+  --color-white:   #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-page-bg: #F8FAFC;
+
+  /* Typography Fonts */
+  --font-sans:    var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:    var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif:   var(--font-lora), Georgia, serif;
+
+  /* Shadows — crisp & restrained */
+  --shadow-sm: 0 1px 2px rgba(15, 36, 46, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 36, 46, 0.07);
+  --shadow-lg: 0 10px 28px rgba(15, 36, 46, 0.10);
+
+  /* Animations */
+  --animate-fade-in-up:   fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-fade-in-left: fadeInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up:   accordion-up 0.2s ease-out;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-page-bg);
+  color: var(--color-gray-900);
+  font-family: var(--font-body);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-600);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to   { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to   { height: 0; }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@utility animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-gradient-primary {
+  background: linear-gradient(125deg, var(--color-primary-700) 0%, var(--color-primary-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nav link clean underline */
+@utility nav-link {
+  position: relative;
+  color: var(--color-gray-700);
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: color 150ms ease;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--color-primary-600);
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-primary-700);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}

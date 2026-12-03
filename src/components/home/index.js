@@ -1,0 +1,10 @@
+export { default as HeroSection }           from "./HeroSection";
+export { default as CredibilityStrip }      from "./CredibilityStrip";
+export { default as TreatmentsSection }     from "./TreatmentsSection";
+export { default as CostComparisonSection } from "./CostComparisonSection";
+export { default as HospitalsSection }      from "./HospitalsSection";
+export { default as DoctorsSection }        from "./DoctorsSection";
+export { default as HowItWorksSection }     from "./HowItWorksSection";
+export { default as TestimonialsSection }   from "./TestimonialsSection";
+export { default as CTABanner }             from "./CTABanner";
+export { default as Footer }                from "./Footer";
