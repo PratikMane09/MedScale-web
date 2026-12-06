@@ -1,6 +1,7 @@
 import { Plus_Jakarta_Sans, Lora } from "next/font/google";
 import ConditionalNavbar from "@/components/layout/ConditionalNavbar";
 import { ConsultationProvider } from "@/components/patient/ConsultationProvider";
+import { CurrencyProvider } from "@/components/patient/CurrencyProvider";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -42,10 +43,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${plusJakartaSans.className} min-h-full flex flex-col bg-page-bg text-gray-900 antialiased`}
       >
-        <ConsultationProvider>
-          <ConditionalNavbar />
-          <main className="flex-1 flex flex-col w-full">{children}</main>
-        </ConsultationProvider>
+        <CurrencyProvider>
+          <ConsultationProvider>
+            <ConditionalNavbar />
+            <main className="flex-1 flex flex-col w-full">{children}</main>
+          </ConsultationProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

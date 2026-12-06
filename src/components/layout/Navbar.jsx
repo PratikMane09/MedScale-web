@@ -20,6 +20,8 @@ import {
 import adminService from "@/lib/api/adminService";
 import hospitalService from "@/lib/api/hospitalService";
 import { useConsultation } from "@/components/patient/ConsultationProvider";
+import { useCurrency } from "@/components/patient/CurrencyProvider";
+import { COUNTRY_CURRENCIES } from "@/lib/utils/currency";
 
 function useAuthSession(pathname) {
   const [session, setSession] = useState(null);
@@ -87,6 +89,7 @@ export default function Navbar() {
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
   const pathname = usePathname();
   const { openConsultation } = useConsultation();
+  const { country, setCountryOrCurrency } = useCurrency();
 
   const { session, type, checked, logout } = useAuthSession(pathname);
 
@@ -286,6 +289,18 @@ export default function Navbar() {
               </nav>
 
               <div className="hidden md:flex items-center gap-2.5 shrink-0">
+                <select
+                  aria-label="Select country and currency"
+                  value={country}
+                  onChange={(e) => setCountryOrCurrency(e.target.value)}
+                  className="px-2.5 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500"
+                >
+                  {COUNTRY_CURRENCIES.map((item) => (
+                    <option key={item.country} value={item.country}>
+                      {item.flag} {item.currency} ({item.symbol})
+                    </option>
+                  ))}
+                </select>
                 <button
                   type="button"
                   onClick={() => openConsultation({ subject: "Upload Medical Reports for Review" })}
@@ -307,6 +322,18 @@ export default function Navbar() {
 
           {/* Mobile Actions + Menu Toggle */}
           <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <select
+              aria-label="Select country and currency"
+              value={country}
+              onChange={(e) => setCountryOrCurrency(e.target.value)}
+              className="md:hidden px-2 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-semibold cursor-pointer"
+            >
+              {COUNTRY_CURRENCIES.map((item) => (
+                <option key={item.country} value={item.country}>
+                  {item.flag} {item.currency}
+                </option>
+              ))}
+            </select>
             {!(checked && session) && (
               <button
                 type="button"

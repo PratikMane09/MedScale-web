@@ -28,6 +28,7 @@ export function proxy(request) {
   // Default response
   const response = NextResponse.next();
   response.headers.set("x-detected-country", country);
+  response.cookies.set("medscale_country", country, { path: "/", maxAge: 60 * 60 * 24 });
   return response;
 }
 
