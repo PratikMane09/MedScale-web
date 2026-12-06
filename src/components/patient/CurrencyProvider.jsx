@@ -154,6 +154,17 @@ export function CurrencyProvider({ children }) {
   );
 }
 
+export function UsdPrice({ value }) {
+  const { formatUsdPrice } = useCurrency();
+  const str = String(value ?? "");
+  if (!/\$\d/.test(str)) return <>{str}</>;
+  const converted = str.replace(/\$[\d,]+(?:\.\d+)?/g, (match) => {
+    const num = Number(match.replace(/[^0-9.]/g, ""));
+    return isNaN(num) ? match : formatUsdPrice(num);
+  });
+  return <>{converted}</>;
+}
+
 export function useCurrency() {
   const ctx = useContext(CurrencyContext);
   if (!ctx) {

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Star, Shield, ArrowRight } from "lucide-react";
+import { UsdPrice } from "@/components/patient/CurrencyProvider";
 
 // In a real app, this would be fetched server-side from a database
 async function getTopTreatments() {
@@ -121,8 +122,8 @@ export default async function GlobalCatalog() {
                 <div className="border-t border-gray-100 pt-4">
                   <p className="text-xs text-gray-500 font-medium mb-1">All-Inclusive Escrow Packages From</p>
                   <div className="flex items-end gap-2">
-                    <span className="text-2xl font-extrabold text-gray-900">{treatment.price}</span>
-                    <span className="text-sm text-gray-400 line-through mb-1">US: {treatment.originalPrice}</span>
+                    <span className="text-2xl font-extrabold text-gray-900"><UsdPrice value={treatment.price} /></span>
+                    <span className="text-sm text-gray-400 line-through mb-1">US: <UsdPrice value={treatment.originalPrice} /></span>
                   </div>
                 </div>
               </div>

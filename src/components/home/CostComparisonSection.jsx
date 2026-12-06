@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { useConsultation } from "@/components/patient/ConsultationProvider";
+import { UsdPrice } from "@/components/patient/CurrencyProvider";
 
 const COST_ROWS = [
   {
@@ -101,15 +102,15 @@ export default function CostComparisonSection() {
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100 text-xs">
                 <div>
                   <p className="text-gray-500">India</p>
-                  <p className="font-bold text-primary-800 tabular-nums mt-0.5">{row.indiaCost}</p>
+                  <p className="font-bold text-primary-800 tabular-nums mt-0.5"><UsdPrice value={row.indiaCost} /></p>
                 </div>
                 <div>
                   <p className="text-gray-500">US</p>
-                  <p className="font-medium text-gray-600 tabular-nums mt-0.5">{row.usCost}</p>
+                  <p className="font-medium text-gray-600 tabular-nums mt-0.5"><UsdPrice value={row.usCost} /></p>
                 </div>
                 <div>
                   <p className="text-gray-500">UK</p>
-                  <p className="font-medium text-gray-600 tabular-nums mt-0.5">{row.ukCost}</p>
+                  <p className="font-medium text-gray-600 tabular-nums mt-0.5"><UsdPrice value={row.ukCost} /></p>
                 </div>
               </div>
 
@@ -155,14 +156,14 @@ export default function CostComparisonSection() {
                     </td>
                     <td className="py-4 px-4">
                       <span className="font-bold text-primary-800 tabular-nums">
-                        {row.indiaCost}
+                        <UsdPrice value={row.indiaCost} />
                       </span>
                       <span className="block text-xs font-medium text-success-text mt-0.5">
                         {row.savings} savings
                       </span>
                     </td>
-                    <td className="py-4 px-4 text-gray-500 tabular-nums">{row.usCost}</td>
-                    <td className="py-4 px-4 text-gray-500 tabular-nums">{row.ukCost}</td>
+                    <td className="py-4 px-4 text-gray-500 tabular-nums"><UsdPrice value={row.usCost} /></td>
+                    <td className="py-4 px-4 text-gray-500 tabular-nums"><UsdPrice value={row.ukCost} /></td>
                     <td className="py-4 px-4 text-gray-700 tabular-nums">{row.stay}</td>
                     <td className="py-4 px-5 text-right">
                       <button
