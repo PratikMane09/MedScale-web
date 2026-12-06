@@ -126,6 +126,17 @@ export function CurrencyProvider({ children }) {
     [currency, rates]
   );
 
+  const formatUsdPrice = useCallback(
+    (amountInUsd) => {
+      if (amountInUsd == null || isNaN(amountInUsd)) return "—";
+      const usdRate = rates?.USD ?? FALLBACK_RATES_FROM_INR.USD;
+      const amountInInr = Number(amountInUsd) / usdRate;
+      const converted = convertFromINR(amountInInr, currency, rates);
+      return formatCurrency(converted, currency);
+    },
+    [currency, rates]
+  );
+
   return (
     <CurrencyContext.Provider
       value={{
@@ -135,6 +146,7 @@ export function CurrencyProvider({ children }) {
         setCountryOrCurrency,
         convertPrice,
         formatPrice,
+        formatUsdPrice,
       }}
     >
       {children}
@@ -152,6 +164,7 @@ export function useCurrency() {
       setCountryOrCurrency: () => {},
       convertPrice: (v) => v,
       formatPrice: (v) => formatCurrency(v, "INR"),
+      formatUsdPrice: (v) => formatCurrency(v, "USD"),
     };
   }
   return ctx;

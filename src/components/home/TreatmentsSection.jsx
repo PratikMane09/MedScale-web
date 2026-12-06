@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Stethoscope, HeartPulse, Bone, Brain, Activity, Baby } from "lucide-react";
 import { useConsultation } from "@/components/patient/ConsultationProvider";
+import { useCurrency } from "@/components/patient/CurrencyProvider";
 
 const SPECIALTY_CARDS = [
   {
@@ -77,6 +78,9 @@ const SPECIALTY_CARDS = [
 
 export default function TreatmentsSection() {
   const { openConsultation } = useConsultation();
+  const { formatUsdPrice } = useCurrency();
+
+  const parseUsd = (str) => Number(String(str || "").replace(/[^0-9.]/g, "")) || 0;
 
   return (
     <section id="treatments" className="scroll-mt-28 py-16 bg-white">
@@ -144,10 +148,10 @@ export default function TreatmentsSection() {
                       <p className="text-xs text-gray-500 font-medium">Packages from</p>
                       <div className="flex items-baseline gap-2 mt-0.5">
                         <span className="text-lg font-bold text-gray-900 tabular-nums">
-                          {item.startingPrice}
+                          {formatUsdPrice(parseUsd(item.startingPrice))}
                         </span>
                         <span className="text-xs text-gray-400 line-through tabular-nums">
-                          US {item.usPrice}
+                          US {formatUsdPrice(parseUsd(item.usPrice))}
                         </span>
                       </div>
                     </div>
