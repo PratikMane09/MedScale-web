@@ -271,7 +271,7 @@ export default function Navbar() {
           ) : (
             /* Public Patient Navigation */
             <>
-              <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+              <nav className="hidden xl:flex items-center gap-6" aria-label="Main navigation">
                 {PUBLIC_NAV.map(({ href, label }) => {
                   const isActive = pathname === href;
                   return (
@@ -288,12 +288,12 @@ export default function Navbar() {
                 })}
               </nav>
 
-              <div className="hidden md:flex items-center gap-2.5 shrink-0">
+              <div className="hidden md:flex items-center gap-2 shrink-0">
                 <select
                   aria-label="Select country and currency"
                   value={country}
                   onChange={(e) => setCountryOrCurrency(e.target.value)}
-                  className="px-2.5 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="px-2 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500"
                 >
                   {COUNTRY_CURRENCIES.map((item) => (
                     <option key={item.country} value={item.country}>
@@ -321,12 +321,12 @@ export default function Navbar() {
           )}
 
           {/* Mobile Actions + Menu Toggle */}
-          <div className="lg:hidden flex items-center gap-2 shrink-0">
+          <div className="xl:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
             <select
               aria-label="Select country and currency"
               value={country}
               onChange={(e) => setCountryOrCurrency(e.target.value)}
-              className="md:hidden px-2 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-semibold cursor-pointer"
+              className="md:hidden px-1.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold cursor-pointer max-w-[78px]"
             >
               {COUNTRY_CURRENCIES.map((item) => (
                 <option key={item.country} value={item.country}>
@@ -338,7 +338,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => openConsultation({ subject: "Get Free Treatment Cost Estimate" })}
-                className="md:hidden px-3 py-1.5 rounded-lg bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="hidden sm:inline-flex md:hidden px-2.5 py-1.5 rounded-lg bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 Get Quote
               </button>
@@ -357,7 +357,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 px-4 py-4 shadow-lg">
+        <div className="xl:hidden bg-white border-b border-gray-200 px-4 py-4 shadow-lg">
           <div className="flex flex-col gap-2">
             {checked && session ? (
               <>
